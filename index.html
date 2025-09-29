@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAÇÕES LANCHES - Cardápio Digital</title>
+    <meta name="description" content="Cardápio digital da NAÇÕES LANCHES - Hamburgueria Temática Internacional. Faça seu pedido online!">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🌍 NAÇÕES LANCHES</h1>
+            <p class="tagline">Hamburgueria Temática Internacional</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-page="internacionais">
+                    <span class="nav-icon">🌎</span>
+                    Lanches Internacionais
+                </button>
+                <button class="nav-tab" data-page="adicionais">
+                    <span class="nav-icon">➕</span>
+                    Adicionais & Tradicionais
+                </button>
+                <button class="nav-tab" data-page="porcoes">
+                    <span class="nav-icon">🍟</span>
+                    Porções
+                </button>
+                <button class="nav-tab" data-page="bebidas1">
+                    <span class="nav-icon">🥤</span>
+                    Refrigerantes & Sucos
+                </button>
+                <button class="nav-tab" data-page="bebidas2">
+                    <span class="nav-icon">🍺</span>
+                    Cervejas & Chopp
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carrinho Flutuante -->
+    <div class="cart-float hidden" id="cartFloat">
+        <div class="cart-icon">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <span class="cart-total" id="cartTotal">R$ 0,00</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Página 1: Lanches Internacionais -->
+            <div id="internacionais" class="page active">
+                <div class="page-header">
+                    <h2>🌎 LANCHES INTERNACIONAIS</h2>
+                    <p>Sabores do mundo em cada mordida</p>
+                </div>
+                <div class="menu-grid">
+                    <div class="menu-item" data-item='{"id":"xbrasil","nome":"🇧🇷 X-Brasil","preco":50.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇧🇷 X-Brasil</h3>
+                            <span class="item-price">R$ 50,00</span>
+                        </div>
+                        <p class="item-description">2 Hambúrgueres, 2 Ovos, Bife, Frango, Calabresa, Bacon, Presunto, Queijo Prato, Milho, Ervilha, Batata Palha, Alface, Tomate, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xargentina","nome":"🇦🇷 X-Argentina","preco":36.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇦🇷 X-Argentina</h3>
+                            <span class="item-price">R$ 36,00</span>
+                        </div>
+                        <p class="item-description">Filé Mignon, Ovo, Presunto, Queijo Prato, Milho, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xrussia","nome":"🇷🇺 X-Rússia","preco":41.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇷🇺 X-Rússia</h3>
+                            <span class="item-price">R$ 41,00</span>
+                        </div>
+                        <p class="item-description">Bife, Frango, Calabresa, Bacon, Ovo, Presunto, Queijo Prato, Milho, Ervilha, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xfranca","nome":"🇫🇷 X-França","preco":35.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇫🇷 X-França</h3>
+                            <span class="item-price">R$ 35,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Filé Mignon, Presunto, Queijo Prato, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xmexico","nome":"🇲🇽 X-México","preco":39.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇲🇽 X-México</h3>
+                            <span class="item-price">R$ 39,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Filé Mignon, Bacon, Ovo, Presunto, Queijo Prato, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xiraque","nome":"🇮🇶 X-Iraque","preco":39.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇮🇶 X-Iraque</h3>
+                            <span class="item-price">R$ 39,00</span>
+                        </div>
+                        <p class="item-description">Hambúrguer, Frango, Calabresa, Bacon, Ovo, Presunto, Queijo Prato, Milho, Ervilha, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xaustralia","nome":"🇦🇺 X-Austrália","preco":32.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇦🇺 X-Austrália</h3>
+                            <span class="item-price">R$ 32,00</span>
+                        </div>
+                        <p class="item-description">Filé de Frango, Bacon, Ovo, Presunto, Queijo Prato, Milho, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xchile","nome":"🇨🇱 X-Chile","preco":28.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇨🇱 X-Chile</h3>
+                            <span class="item-price">R$ 28,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Frango, Bacon, Presunto, Queijo Prato, Milho, Ervilha, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xcanada","nome":"🇨🇦 X-Canadá","preco":27.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇨🇦 X-Canadá</h3>
+                            <span class="item-price">R$ 27,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Bife de Linguiça, Presunto, Queijo Prato, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xportugal","nome":"🇵🇹 X-Portugal","preco":29.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇵🇹 X-Portugal</h3>
+                            <span class="item-price">R$ 29,00</span>
+                        </div>
+                        <p class="item-description">Calabresa, Bacon, Presunto, Queijo Prato, Tomate, Alface, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xcolombia","nome":"🇨🇴 X-Colômbia","preco":31.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇨🇴 X-Colômbia</h3>
+                            <span class="item-price">R$ 31,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Bife de Linguiça, Bacon, Ovo, Presunto, Queijo Prato, Milho, Ervilha, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xuruguai","nome":"🇺🇾 X-Uruguai","preco":31.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇺🇾 X-Uruguai</h3>
+                            <span class="item-price">R$ 31,00</span>
+                        </div>
+                        <p class="item-description">Hambúrguer, Bacon, Presunto, Queijo Prato, Tomate, Alface, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xcroacia","nome":"🇭🇷 X-Croácia","preco":34.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇭🇷 X-Croácia</h3>
+                            <span class="item-price">R$ 34,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Costela, Presunto, Queijo Prato, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xespanha","nome":"🇪🇸 X-Espanha","preco":25.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇪🇸 X-Espanha</h3>
+                            <span class="item-price">R$ 25,00</span>
+                        </div>
+                        <p class="item-description">Hambúrguer, Presunto, Queijo Prato, Tomate, Alface, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xcostarica","nome":"🇨🇷 X-Costa Rica","preco":38.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇨🇷 X-Costa Rica</h3>
+                            <span class="item-price">R$ 38,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Costela, Bacon, Ovo, Presunto, Queijo Prato, Milho, Ervilha, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xparaguai","nome":"🇵🇾 X-Paraguai","preco":26.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇵🇾 X-Paraguai</h3>
+                            <span class="item-price">R$ 26,00</span>
+                        </div>
+                        <p class="item-description">Hambúrguer, Ovo, Presunto, Queijo Prato, Tomate, Alface, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xfilipinas","nome":"🇵🇭 X-Filipinas","preco":27.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇵🇭 X-Filipinas</h3>
+                            <span class="item-price">R$ 27,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Pernil, Abacaxi, Presunto, Queijo Prato, Tomate, Alface, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xeua","nome":"🇺🇸 X-Estados Unidos","preco":23.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇺🇸 X-Estados Unidos</h3>
+                            <span class="item-price">R$ 23,00</span>
+                        </div>
+                        <p class="item-description">Hambúrguer, Presunto, Queijo Prato, Tomate, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xdinamarca","nome":"🇩🇰 X-Dinamarca","preco":27.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇩🇰 X-Dinamarca</h3>
+                            <span class="item-price">R$ 27,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Pernil, Presunto, Queijo Prato, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xitalia","nome":"🇮🇹 X-Itália","preco":20.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇮🇹 X-Itália</h3>
+                            <span class="item-price">R$ 20,00</span>
+                        </div>
+                        <p class="item-description">Presunto, Queijo Prato, Tomate, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xfinlandia","nome":"🇫🇮 X-Finlândia","preco":32.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇫🇮 X-Finlândia</h3>
+                            <span class="item-price">R$ 32,00</span>
+                        </div>
+                        <p class="item-description">Pão Francês, Coraçãozinho, Presunto, Queijo Prato, Tomate, Alface, Maionese, Ketchup e Catupiry.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xchina","nome":"🇨🇳 X-China","preco":20.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇨🇳 X-China</h3>
+                            <span class="item-price">R$ 20,00</span>
+                        </div>
+                        <p class="item-description">1 Salsicha, Calabresa, Batata Palha, Tomate, Alface, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item" data-item='{"id":"xjapao","nome":"🇯🇵 X-Japão","preco":25.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🇯🇵 X-Japão</h3>
+                            <span class="item-price">R$ 25,00</span>
+                        </div>
+                        <p class="item-description">2 Salsichas, Calabresa, Bacon, Batata Palha, Tomate, Alface, Maionese e Ketchup.</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+
+                    <div class="menu-item special" data-item='{"id":"lobomau","nome":"🐺 Lobo Mau","preco":61.00}'>
+                        <div class="item-header">
+                            <h3 class="item-name">🐺 Lobo Mau</h3>
+                            <span class="item-price">R$ 61,00</span>
+                        </div>
+                        <p class="item-description">Filé Mignon, Omelete, Presunto, Queijo Prato, Milho, Ervilha, Pão de Forma, Molho de Tomate, Coberto com Presunto, Mussarela e Parmesão. (Acompanha fatias de Pão Francês)</p>
+                        <button class="btn-add-cart">Adicionar ao Pedido</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 2: Adicionais & Tradicionais -->
+            <div id="adicionais" class="page">
+                <div class="page-header">
+                    <h2>➕ ADICIONAIS & LANCHES TRADICIONAIS</h2>
+                    <p>Personalize seu pedido ou escolha nossos clássicos</p>
+                </div>
+
+                <section class="section">
+                    <h3>Adicionais</h3>
+                    <div class="table-container">
+                        <table class="table">
+                            <tbody>
+                                <tr><td>Hambúrguer</td><td>R$ 6,00</td><td><button class="btn-add-small" data-item='{"id":"add_hamburguer","nome":"Hambúrguer","preco":6.00}'>+</button></td></tr>
+                                <tr><td>Milho</td><td>R$ 1,50</td><td><button class="btn-add-small" data-item='{"id":"add_milho","nome":"Milho","preco":1.50}'>+</button></td></tr>
+                                <tr><td>Catupiry</td><td>R$ 5,00</td><td><button class="btn-add-small" data-item='{"id":"add_catupiry","nome":"Catupiry","preco":5.00}'>+</button></td></tr>
+                                <tr><td>Ervilha</td><td>R$ 1,50</td><td><button class="btn-add-small" data-item='{"id":"add_ervilha","nome":"Ervilha","preco":1.50}'>+</button></td></tr>
+                                <tr><td>Cheddar</td><td>R$ 5,00</td><td><button class="btn-add-small" data-item='{"id":"add_cheddar","nome":"Cheddar","preco":5.00}'>+</button></td></tr>
+                                <tr><td>Presunto</td><td>R$ 2,00</td><td><button class="btn-add-small" data-item='{"id":"add_presunto","nome":"Presunto","preco":2.00}'>+</button></td></tr>
+                                <tr><td>Frango</td><td>R$ 6,00</td><td><button class="btn-add-small" data-item='{"id":"add_frango","nome":"Frango","preco":6.00}'>+</button></td></tr>
+                                <tr><td>Queijo Prato</td><td>R$ 2,00</td><td><button class="btn-add-small" data-item='{"id":"add_queijoprato","nome":"Queijo Prato","preco":2.00}'>+</button></td></tr>
+                                <tr><td>Bacon</td><td>R$ 6,00</td><td><button class="btn-add-small" data-item='{"id":"add_bacon","nome":"Bacon","preco":6.00}'>+</button></td></tr>
+                                <tr><td>Abacaxi</td><td>R$ 3,00</td><td><button class="btn-add-small" data-item='{"id":"add_abacaxi","nome":"Abacaxi","preco":3.00}'>+</button></td></tr>
+                                <tr><td>Calabresa</td><td>R$ 6,00</td><td><button class="btn-add-small" data-item='{"id":"add_calabresa","nome":"Calabresa","preco":6.00}'>+</button></td></tr>
+                                <tr><td>Batata Palha</td><td>R$ 2,00</td><td><button class="btn-add-small" data-item='{"id":"add_batatapalha","nome":"Batata Palha","preco":2.00}'>+</button></td></tr>
+                                <tr><td>Ovo</td><td>R$ 2,00</td><td><button class="btn-add-small" data-item='{"id":"add_ovo","nome":"Ovo","preco":2.00}'>+</button></td></tr>
+                                <tr><td>Salsicha</td><td>R$ 3,00</td><td><button class="btn-add-small" data-item='{"id":"add_salsicha","nome":"Salsicha","preco":3.00}'>+</button></td></tr>
+                                <tr><td>Bife</td><td>R$ 10,00</td><td><button class="btn-add-small" data-item='{"id":"add_bife","nome":"Bife","preco":10.00}'>+</button></td></tr>
+                                <tr><td>Cebola</td><td>R$ 2,00</td><td><button class="btn-add-small" data-item='{"id":"add_cebola","nome":"Cebola","preco":2.00}'>+</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>Lanches Tradicionais</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"xmaismais","nome":"X-Mais Mais / X Especial da Casa","preco":26.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">X-Mais Mais / X Especial da Casa</h4>
+                                <span class="item-price">R$ 26,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"xfrango","nome":"X-Frango","preco":28.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">X-Frango</h4>
+                                <span class="item-price">R$ 28,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"xcalabacon","nome":"X-Calabacon","preco":24.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">X-Calabacon</h4>
+                                <span class="item-price">R$ 24,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"xbacon","nome":"X-Bacon","preco":21.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">X-Bacon</h4>
+                                <span class="item-price">R$ 21,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"xsalada","nome":"X-Salada","preco":18.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">X-Salada</h4>
+                                <span class="item-price">R$ 18,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"xegg","nome":"X-Egg","preco":18.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">X-Egg</h4>
+                                <span class="item-price">R$ 18,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"xburger","nome":"X-Burger","preco":21.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">X-Burger</h4>
+                                <span class="item-price">R$ 21,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"mistoquente","nome":"Misto Quente","preco":18.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Misto Quente</h4>
+                                <span class="item-price">R$ 18,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"cachorrqduplo","nome":"Cachorro-Quente Duplo","preco":21.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Cachorro-Quente Duplo</h4>
+                                <span class="item-price">R$ 21,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Página 3: Porções -->
+            <div id="porcoes" class="page">
+                <div class="page-header">
+                    <h2>🍟 PORÇÕES</h2>
+                    <p>Deliciosas porções para compartilhar ou saborear sozinho</p>
+                </div>
+
+                <section class="section">
+                    <h3>🥟 Salgados</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"minisalgados","nome":"Mini Salgados (Aprox. 25 unid.)","preco":25.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Mini Salgados (Aprox. 25 unid.)</h4>
+                                <span class="item-price">R$ 25,00</span>
+                            </div>
+                            <p class="item-description">Sabor Único: Coxinha de Frango OU Bolinha de Queijo OU Bolinho de Calabresa OU Risoles de Milho com Requeijão OU Kibe.</p>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"mixsalgados","nome":"Mix Salgados (Aprox. 25 unid.)","preco":26.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Mix Salgados (Aprox. 25 unid.)</h4>
+                                <span class="item-price">R$ 26,00</span>
+                            </div>
+                            <p class="item-description">Todos os Sabores: Coxinha de Frango, Bolinha de Queijo, Bolinho de Calabresa, Risoles de Milho com Requeijão e Kibe.</p>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"bolinhobackalhau","nome":"Mini Bolinho de Bacalhau (Aprox. 25 unid.)","preco":35.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Mini Bolinho de Bacalhau (Aprox. 25 unid.)</h4>
+                                <span class="item-price">R$ 35,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"bolinhocarneseca","nome":"Bolinho de Carne Seca (12 unid.)","preco":44.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Bolinho de Carne Seca (12 unid.)</h4>
+                                <span class="item-price">R$ 44,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"bolinhocostela","nome":"Bolinho de Costela/Gorgonzola (12 unid.)","preco":46.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Bolinho de Costela/Gorgonzola (12 unid.)</h4>
+                                <span class="item-price">R$ 46,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"camaraocatupiry","nome":"Camarão Empanado com Catupiry (12 unid.)","preco":65.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Camarão Empanado com Catupiry (12 unid.)</h4>
+                                <span class="item-price">R$ 65,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"espetinhofrango","nome":"Espetinho de Frango com Provolone 500g","preco":46.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Espetinho de Frango com Provolone 500g</h4>
+                                <span class="item-price">R$ 46,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"iscafrango","nome":"Isca de Frango Empanado 500g","preco":44.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Isca de Frango Empanado 500g</h4>
+                                <span class="item-price">R$ 44,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"frangopassarinho","nome":"Frango a Passarinho 1kg","preco":40.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Frango a Passarinho 1kg</h4>
+                                <span class="item-price">R$ 40,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"linguicacaipira","nome":"Linguiça Caipira 600g","preco":42.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Linguiça Caipira 600g</h4>
+                                <span class="item-price">R$ 42,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"bolinholinguica","nome":"Bolinho de Linguiça com Provolone","preco":47.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Bolinho de Linguiça com Provolone</h4>
+                                <span class="item-price">R$ 47,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"filetilapia","nome":"Filé de Tilápia Empanado 500g","preco":56.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Filé de Tilápia Empanado 500g</h4>
+                                <span class="item-price">R$ 56,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"filetilapiaqjo","nome":"Filé de Tilápia Empanado com Queijo 450g","preco":58.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Filé de Tilápia Empanado com Queijo 450g</h4>
+                                <span class="item-price">R$ 58,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>🍟 Fritas</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"batatafritasimples","nome":"Batata Frita Simples (500g)","preco":26.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Batata Frita Simples (500g)</h4>
+                                <span class="item-price">R$ 26,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"batatafritameia","nome":"Batata Frita Simples Meia (300g)","preco":21.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Batata Frita Simples Meia (300g)</h4>
+                                <span class="item-price">R$ 21,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"batatacatupiry","nome":"Batata Catupiry e Bacon (500g)","preco":34.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Batata Catupiry e Bacon (500g)</h4>
+                                <span class="item-price">R$ 34,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"batatacheddar","nome":"Batata Cheddar e Bacon (500g)","preco":34.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Batata Cheddar e Bacon (500g)</h4>
+                                <span class="item-price">R$ 34,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"batataquejio","nome":"Batata Queijo Prato e Bacon (500g)","preco":36.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Batata Queijo Prato e Bacon (500g)</h4>
+                                <span class="item-price">R$ 36,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"batatacatupirycostela","nome":"Batata Catupiry e Costela (500g)","preco":46.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Batata Catupiry e Costela (500g)</h4>
+                                <span class="item-price">R$ 46,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"batatacheddarcostela","nome":"Batata Cheddar e Costela (500g)","preco":46.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Batata Cheddar e Costela (500g)</h4>
+                                <span class="item-price">R$ 46,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"batataquejocostela","nome":"Batata Queijo Prato e Costela (500g)","preco":48.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Batata Queijo Prato e Costela (500g)</h4>
+                                <span class="item-price">R$ 48,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"mandiocafrita","nome":"Mandioca Frita (500g)","preco":27.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Mandioca Frita (500g)</h4>
+                                <span class="item-price">R$ 27,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"polentafrita","nome":"Polenta Frita (500g)","preco":26.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Polenta Frita (500g)</h4>
+                                <span class="item-price">R$ 26,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"aneiscebola","nome":"Anéis de Cebola (450g)","preco":28.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Anéis de Cebola (450g)</h4>
+                                <span class="item-price">R$ 28,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>🥩 Carnes</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"torresmocasa","nome":"Torresmo da Casa","preco":45.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Torresmo da Casa</h4>
+                                <span class="item-price">R$ 45,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"torresmosimples","nome":"Torresmo Simples","preco":33.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Torresmo Simples</h4>
+                                <span class="item-price">R$ 33,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"costelaacebolada","nome":"Costela Acebolada","preco":64.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Costela Acebolada</h4>
+                                <span class="item-price">R$ 64,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"pernilacebolado","nome":"Pernil Acebolado","preco":44.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Pernil Acebolado</h4>
+                                <span class="item-price">R$ 44,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"calabresaacebolada","nome":"Calabresa Acebolada 500g","preco":36.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Calabresa Acebolada 500g</h4>
+                                <span class="item-price">R$ 36,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"contrafileacebolado","nome":"Contra Filé Acebolado 600g","preco":68.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Contra Filé Acebolado 600g</h4>
+                                <span class="item-price">R$ 68,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Página 4: Bebidas 1 -->
+            <div id="bebidas1" class="page">
+                <div class="page-header">
+                    <h2>🥤 REFRIGERANTES, SUCOS & ÁGUAS</h2>
+                    <p>Bebidas refrescantes para acompanhar sua refeição</p>
+                </div>
+
+                <section class="section">
+                    <h3>🥤 Refrigerantes</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"coca2l","nome":"Coca-Cola 2L (Normal e Zero)","preco":17.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Coca-Cola 2L (Normal e Zero)</h4>
+                                <span class="item-price">R$ 17,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"sabores2l","nome":"Sabores 2L (Guaraná Antártica, Fanta Laranja ou Sprite)","preco":15.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Sabores 2L (Guaraná Antártica, Fanta Laranja ou Sprite)</h4>
+                                <span class="item-price">R$ 15,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"esportivo2l","nome":"Esportivo 2L (Guaraná, Catuaba, Abacaxi e Maçã)","preco":10.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Esportivo 2L (Guaraná, Catuaba, Abacaxi e Maçã)</h4>
+                                <span class="item-price">R$ 10,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"refrilata","nome":"Refrigerante Lata","preco":6.50}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Refrigerante Lata</h4>
+                                <span class="item-price">R$ 6,50</span>
+                            </div>
+                            <p class="item-description">Coca-Cola, Coca Zero, Guaraná, Fanta Laranja, Fanta Uva, Schweppes, Sprite e Água Tônica</p>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>🧃 Sucos</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"sucoaqua","nome":"Suco Natural AquaDrazia (Laranja c/ Leite)","preco":10.50}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Suco Natural AquaDrazia (Laranja c/ Leite)</h4>
+                                <span class="item-price">R$ 10,50</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"sucopocao","nome":"Suco Poção","preco":12.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Suco Poção</h4>
+                                <span class="item-price">R$ 12,00</span>
+                            </div>
+                            <p class="item-description">Morango, Maracujá, Caju/Acerola, Laranja c/ Acerola, Abacaxi e Abacaxi c/ Hortelã</p>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"sucopocaodiet","nome":"Suco Poção Diet/Zero Açúcar","preco":13.50}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Suco Poção Diet/Zero Açúcar</h4>
+                                <span class="item-price">R$ 13,50</span>
+                            </div>
+                            <p class="item-description">Morango, Maracujá, Caju/Acerola, Laranja c/ Acerola, Abacaxi e Abacaxi c/ Hortelã</p>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>💧 Águas e Outros</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"agua","nome":"Água","preco":4.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Água</h4>
+                                <span class="item-price">R$ 4,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"aguagas","nome":"Água com Gás","preco":4.50}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Água com Gás</h4>
+                                <span class="item-price">R$ 4,50</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"cdb","nome":"CDB","preco":2.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">CDB</h4>
+                                <span class="item-price">R$ 2,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>➕ Adicionais para Bebidas</h3>
+                    <div class="table-container">
+                        <table class="table">
+                            <tbody>
+                                <tr><td>Gelo</td><td>R$ 0,50</td><td><button class="btn-add-small" data-item='{"id":"gelo","nome":"Gelo","preco":0.50}'>+</button></td></tr>
+                                <tr><td>Limão</td><td>R$ 1,00</td><td><button class="btn-add-small" data-item='{"id":"limao","nome":"Limão","preco":1.00}'>+</button></td></tr>
+                                <tr><td>Açúcar</td><td>R$ 1,50</td><td><button class="btn-add-small" data-item='{"id":"acucar","nome":"Açúcar","preco":1.50}'>+</button></td></tr>
+                                <tr><td>Adoçante</td><td>R$ 1,00</td><td><button class="btn-add-small" data-item='{"id":"adocante","nome":"Adoçante","preco":1.00}'>+</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Página 5: Bebidas 2 -->
+            <div id="bebidas2" class="page">
+                <div class="page-header">
+                    <h2>🍺 CERVEJAS & CHOPP</h2>
+                    <p>As melhores cervejas geladas para acompanhar seu lanche</p>
+                </div>
+
+                <section class="section">
+                    <h3>🍺 Chopp</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"choppcaneca","nome":"Caneca Congelada de Chopp 475ml","preco":12.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Caneca Congelada de Chopp 475ml</h4>
+                                <span class="item-price">R$ 12,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"choppcanecagrande","nome":"Caneca Congelada de Chopp 1,3 Litros","preco":26.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Caneca Congelada de Chopp 1,3 Litros</h4>
+                                <span class="item-price">R$ 26,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>🍺 Cervejas</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item" data-item='{"id":"heineken600","nome":"Heineken 600ml","preco":17.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Heineken 600ml</h4>
+                                <span class="item-price">R$ 17,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"original800","nome":"Original 800ml","preco":15.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Original 800ml</h4>
+                                <span class="item-price">R$ 15,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"brahmaskol1l","nome":"Brahma/Skol (1L)","preco":13.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Brahma/Skol (1L)</h4>
+                                <span class="item-price">R$ 13,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"heinekenlong","nome":"Heineken Long Neck","preco":12.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Heineken Long Neck</h4>
+                                <span class="item-price">R$ 12,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"brahmaskollong","nome":"Brahma/Skol Long Neck","preco":7.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Brahma/Skol Long Neck</h4>
+                                <span class="item-price">R$ 7,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"originallata","nome":"Original Lata","preco":8.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Original Lata</h4>
+                                <span class="item-price">R$ 8,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"heinekenlata","nome":"Heineken Lata","preco":9.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Heineken Lata</h4>
+                                <span class="item-price">R$ 9,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"heinekenlatazero","nome":"Heineken Lata Zero","preco":9.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Heineken Lata Zero</h4>
+                                <span class="item-price">R$ 9,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"malzbier","nome":"Malzbier","preco":9.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">Malzbier</h4>
+                                <span class="item-price">R$ 9,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                        <div class="menu-item" data-item='{"id":"ice","nome":"ICE","preco":14.00}'>
+                            <div class="item-header">
+                                <h4 class="item-name">ICE</h4>
+                                <span class="item-price">R$ 14,00</span>
+                            </div>
+                            <button class="btn-add-cart">Adicionar ao Pedido</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>🌍 NAÇÕES LANCHES</h3>
+                    <p>Hamburgueria Temática Internacional</p>
+                </div>
+                <div class="footer-contact">
+                    <p><strong>📍 Endereço:</strong></p>
+                    <a href="https://www.google.com/search?sca_esv=219388647f983b16&rlz=1C1VDKB_pt-PTBR1160BR1160&sxsrf=AE3TifNmYyZYpqWdAX_i1oh8IjzXNYZj1g:1759185971807&q=na%C3%A7%C3%B5es+lanches+endere%C3%A7o&ludocid=6373114088502227528&sa=X&ved=2ahUKEwil58W3hv-PAxWKtJUCHY92MDkQ6BN6BAg-EAI" 
+                       target="_blank" class="address-link">
+                        Av. Estados Unidos, 584 - Parque das Nações, Americana - SP, 13470-040
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeCartModal">&times;</span>
+            <h2>🛒 Seu Pedido</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total-section">
+                <h3>Total: <span id="modalCartTotal">R$ 0,00</span></h3>
+            </div>
+            <button id="proceedToOrder" class="btn-primary">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeOrderModal">&times;</span>
+            <h2>📋 Finalizar Pedido</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="customerName">Nome *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Local *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="location" value="local" required>
+                            <span>Consumo no Local</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="location" value="delivery" required>
+                            <span>Entrega</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="addressGroup" style="display: none;">
+                    <label for="deliveryAddress">Endereço para Entrega *</label>
+                    <textarea id="deliveryAddress" rows="3" placeholder="Digite o endereço completo"></textarea>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Resumo do Pedido</h3>
+                    <div id="orderSummary"></div>
+                    <div class="total-final">
+                        <strong>Total: <span id="finalTotal">R$ 0,00</span></strong>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-whatsapp">📱 Enviar pelo WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
